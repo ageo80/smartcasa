@@ -1,0 +1,25 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "SmartCasa Bridge setup",
+                "description": "Enter the details from the dashboard to connect this Home Assistant to the central server.",
+                "data": {
+                    "nome_casa": "Installation name",
+                    "server_url": "Server URL (e.g. https://yoursite.com/domotica)",
+                    "token": "Unique token (UUID)",
+                    "api_key": "Secret API key"
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Cannot connect to the PHP server. Check the URL.",
+            "invalid_url": "Invalid URL.",
+            "invalid_auth": "Invalid token or API key."
+        },
+        "abort": {
+            "already_configured": "This SmartCasa instance is already configured."
+        }
+    },
+    "title": "SmartCasa Bridge AM"
+}

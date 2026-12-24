@@ -5,9 +5,10 @@ SmartCasa è un'integrazione personalizzata che permette di collegare il tuo ser
 Il componente sincronizza automaticamente le entità (luci, tapparelle, interruttori) sul tuo database MySQL e permette il controllo remoto bidirezionale senza necessità di aprire porte sul router (tramite polling).
 
 ## 🚀 Caratteristiche
-- **Auto-Discovery**: Sincronizza automaticamente le entità supportate al primo avvio.
+- **Auto-Discovery**: Sincronizza le entità all'avvio e poi ogni 30 minuti, e rilegge subito le autorizzazioni quando cambiano nel portale.
 - **Stato in Tempo Reale**: Invia i cambiamenti di stato al server PHP istantaneamente.
-- **Controllo Remoto**: Riceve comandi dalla dashboard web (Polling 10s).
+- **Controllo Remoto**: Riceve comandi dalla dashboard web (Polling 10s), solo per le entità autorizzate.
+- **Conferma dei comandi**: Comunica al portale se ogni comando è riuscito o no.
 - **Integrazione HACS**: Facilmente installabile e aggiornabile.
 
 ## 🛠️ Requisiti
@@ -45,3 +46,4 @@ logger:
   default: info
   logs:
     custom_components.smartcasa: debug
+```

@@ -1,10 +1,11 @@
 {
   "domain": "smartcasa",
   "name": "SmartCasa Bridge AM",
-  "version": "1.2.1,
-  "documentation": "https://github.com/ageo80/smartcasa",
-  "issue_tracker": "https://github.com/ageo80/smartcasa/issues",
   "codeowners": ["@ageo80"],
+  "config_flow": true,
+  "documentation": "https://github.com/ageo80/smartcasa",
+  "integration_type": "service",
   "iot_class": "cloud_polling",
-  "config_flow": true
+  "issue_tracker": "https://github.com/ageo80/smartcasa/issues",
+  "version": "1.3.0"
 }

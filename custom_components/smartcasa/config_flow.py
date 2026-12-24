@@ -1,35 +1,54 @@
-import voluptuous as vol
-from homeassistant import config_entries
-from homeassistant.core import callback
+"""Configurazione di SmartCasa Bridge dall'interfaccia."""
 from urllib.parse import urlparse
 
-DOMAIN = "smartcasa"
+import voluptuous as vol
+
+from homeassistant import config_entries
+
+from .api import SmartCasaApi, SmartCasaAuthError, SmartCasaError
+from .const import DOMAIN
 
 
 class SmartCasaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Gestisce la configurazione iniziale via UI."""
+
     VERSION = 1
 
     async def async_step_user(self, user_input=None):
+        """Chiede i dati del portale e verifica che funzionino."""
         errors = {}
         if user_input is not None:
-            # Validazione minimale dell'URL del server
-            server = user_input.get("server_url", "")
-            parsed = urlparse(server)
-            if not parsed.scheme or not parsed.netloc:
+            self._async_abort_entries_match({"token": user_input["token"]})
+            parsed = urlparse(user_input["server_url"])
+            if parsed.scheme not in ("http", "https") or not parsed.netloc:
                 errors["server_url"] = "invalid_url"
+            else:
+                api = SmartCasaApi(
+                    self.hass, user_input["server_url"], user_input["token"], user_input["api_key"]
+                )
+                try:
+                    response = await api.send({"action": "poll_commands"})
+                except SmartCasaAuthError:
+                    errors["base"] = "invalid_auth"
+                except SmartCasaError:
+                    errors["base"] = "cannot_connect"
+                else:
+                    if response.get("status") == "success":
+                        return self.async_create_entry(
+                            title=user_input["nome_casa"], data=user_input
+                        )
+                    errors["base"] = "invalid_auth"
 
-            if not errors:
-                # Qui potresti aggiungere un test di connessione al tuo api_bridge.php
-                return self.async_create_entry(title=user_input["nome_casa"], data=user_input)
-
-        return self.async_show_form(
-            step_id="user",
-            data_schema=vol.Schema({
+        schema = vol.Schema(
+            {
                 vol.Required("nome_casa", default="Casa Mia"): str,
                 vol.Required("server_url", default="https://tuosito.it"): str,
                 vol.Required("token"): str,
                 vol.Required("api_key"): str,
-            }),
+            }
+        )
+        return self.async_show_form(
+            step_id="user",
+            data_schema=self.add_suggested_values_to_schema(schema, user_input),
             errors=errors,
         )
