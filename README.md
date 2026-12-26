@@ -1,23 +1,24 @@
 # 🏠 SmartCasa Bridge for Home Assistant
 
-SmartCasa è un'integrazione personalizzata che permette di collegare il tuo server Home Assistant a una dashboard esterna basata su **PHP e AdminLTE**. 
+SmartCasa è un'integrazione personalizzata che permette di collegare il tuo server Home Assistant a una dashboard esterna basata su **PHP e MySQL**. 
 
 Il componente sincronizza automaticamente le entità (luci, tapparelle, interruttori) sul tuo database MySQL e permette il controllo remoto bidirezionale senza necessità di aprire porte sul router (tramite polling).
 
 ## 🚀 Caratteristiche
 - **Auto-Discovery**: Sincronizza le entità all'avvio e poi ogni 30 minuti, e rilegge subito le autorizzazioni quando cambiano nel portale.
 - **Stato in Tempo Reale**: Invia i cambiamenti di stato al server PHP istantaneamente.
-- **Controllo Remoto**: Riceve comandi dalla dashboard web (Polling 10s), solo per le entità autorizzate.
+- **Controllo Remoto**: Riceve comandi dalla dashboard web solo per le entità scelte nella dashboard: ogni 10 secondi, ogni 2 mentre qualcuno la sta guardando.
 - **Conferma dei comandi**: Comunica al portale se ogni comando è riuscito o no.
-- **Integrazione HACS**: Facilmente installabile e aggiornabile.
+- **Dispositivi del portale in Home Assistant**: Tapparelle, luci, varchi e sensori registrati nel portale diventano entità di Home Assistant, utilizzabili anche nelle automazioni. Si attiva dal portale, modulo Home Assistant.
+- **Marketplace**: Facilmente installabile e aggiornabile.
 
 ## 🛠️ Requisiti
 - accesso al server Smartcasa
-- [HACS](https://hacs.xyz/) installato su Home Assistant.
+- Home Assistant 2026.11 o successivo con il **Marketplace**, oppure [HACS](https://hacs.xyz/) nelle versioni precedenti.
 
-## 📦 Installazione tramite HACS
+## 📦 Installazione
 
-1. Apri Home Assistant e vai su **HACS** > **Integrazioni**.
+1. Apri Home Assistant e vai nel **Marketplace** (o in **HACS**).
 2. Clicca sui tre puntini in alto a destra e seleziona **Repository personalizzati**.
 3. Incolla l'URL di questo repository: `https://github.com/ageo80/smartcasa`
 4. Seleziona **Integrazione** come categoria e clicca su **Aggiungi**.
@@ -31,8 +32,7 @@ Dopo il riavvio:
 2. Clicca su **Aggiungi Integrazione** e cerca **SmartCasa**.
 3. Inserisci i parametri richiesti:
    - **Nome Casa**: Un nome identificativo.
-   - **URL Server**: `https://www.tuosito.it/domotica`
-   inserisci i valori 
+   - **URL Server**: `https://www.tuosito.it/smarthome/api` (l'indirizzo esatto è mostrato dal portale)
    - **Token**
    - **API KEY**
 
